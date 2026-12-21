@@ -23,4 +23,8 @@ class State:
 
     # Public API: `del state.attr` removes the value from the state.
     def __delattr__(self, key: str) -> None:  # noqa: WPS603
-        self._state.pop(key)
+        try:
+            self._state.pop(key)
+        except KeyError:
+            class_name = type(self).__name__
+            raise AttributeError(f"'{class_name}' object has no attribute '{key}'")

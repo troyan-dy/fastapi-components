@@ -14,8 +14,8 @@ lint:
 	@poetry run flake8 fastapi_components/
 
 format:
-	@poetry run black fastapi_components/ examples/
-	@poetry run isort fastapi_components/ examples/
+	@poetry run black fastapi_components/ examples/ tests/
+	@poetry run isort fastapi_components/ examples/ tests/
 
 setup:
 	@poetry install --no-root --without dev -E all

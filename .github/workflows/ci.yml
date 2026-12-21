@@ -23,10 +23,12 @@ jobs:
       - run: poetry install -E all
       - name: Check formatting
         run: |
-          poetry run black --check fastapi_components/ examples/
-          poetry run isort --check-only fastapi_components/ examples/
+          poetry run black --check fastapi_components/ examples/ tests/
+          poetry run isort --check-only fastapi_components/ examples/ tests/
       - name: Lint (mypy, flake8 + wemake-python-styleguide)
         run: make lint
+      - name: Run tests
+        run: make test
       - name: Import all modules
         run: |
           poetry run python -c "import importlib, pkgutil, fastapi_components as p; [importlib.import_module(m.name) for m in pkgutil.walk_packages(p.__path__, p.__name__ + '.')]"

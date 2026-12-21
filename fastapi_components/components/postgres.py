@@ -7,10 +7,12 @@ from fastapi_components.state import State
 
 
 class AIOPostgresComponent(BaseComponent):
-    engine: Optional[Engine]
+    engine: Optional[Engine] = None
 
     async def startup(self, state: State) -> State:
-        self.engine = await create_engine(str(state.settings.postgres_dsn))
+        self.engine = await create_engine(  # noqa: WPS601 public API, see class attribute
+            str(state.settings.postgres_dsn),
+        )
         state.db = self.engine
         return state
 

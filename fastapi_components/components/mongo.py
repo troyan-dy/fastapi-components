@@ -14,10 +14,10 @@ _MongoClient: TypeAlias = AsyncIOMotorClient[Dict[str, Any]]
 class MotorComponent(BaseComponent):
     required_settings = {"mongo_dsn": (MongoDsn, ...)}
 
-    mongo: Optional[_MongoClient]
+    mongo: Optional[_MongoClient] = None
 
     async def startup(self, state: State) -> State:
-        self.mongo = AsyncIOMotorClient(str(state.settings.mongo_dsn))
+        self.mongo = AsyncIOMotorClient(str(state.settings.mongo_dsn))  # noqa: WPS601 public API, see class attribute
         state.mongo = self.mongo
         return state
 
